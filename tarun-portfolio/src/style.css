@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #0C0C0B;
+    --bg2: #141413;
+    --fg: #EDEDE8;
+    --muted: #93938F;
+    --nav-link: #93938F;
+    --nav-link-hover: #EDEDE8;
+    --nav-underline: #EDEDE8;
+    --border: rgba(237, 237, 232, 0.09);
+    --border-hover: rgba(237, 237, 232, 0.38);
+    --accent: #FF3D00;
+    --accent2: #D93300;
+  }
+
+  body[data-theme="light"] {
+    --bg: #F0EDE5;
+    --bg2: #E8E5DD;
+    --fg: #0C0C0B;
+    --muted: #5B5A57;
+    --nav-link: #8B8A86;
+    --nav-link-hover: #5B5A57;
+    --nav-underline: #B8B4AD;
+    --border: rgba(12, 12, 11, 0.1);
+    --border-hover: rgba(12, 12, 11, 0.38);
+    --accent: #FF3D00;
+    --accent2: #D93300;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+  }
+
+  html {
+    font-family: sans-serif;
+    color: #333;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--fg);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+
+}
