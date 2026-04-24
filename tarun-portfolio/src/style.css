@@ -20,9 +20,9 @@
     --bg2: #E8E5DD;
     --fg: #0C0C0B;
     --muted: #5B5A57;
-    --nav-link: #8B8A86;
-    --nav-link-hover: #5B5A57;
-    --nav-underline: #B8B4AD;
+    --nav-link: #66645F;
+    --nav-link-hover: #2B2A27;
+    --nav-underline: #9D9A93;
     --border: rgba(12, 12, 11, 0.1);
     --border-hover: rgba(12, 12, 11, 0.38);
     --accent: #FF3D00;
@@ -56,5 +56,90 @@
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
+  #navbar {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 22px 42px;
+    transform: none;
+    backface-visibility: visible;
+    will-change: top, width, padding, border-radius;
+  }
+
+  @media (max-width: 900px) {
+    #navbar {
+      padding: 18px 24px;
+    }
+  }
+
+  #work {
+    overflow-x: clip;
+  }
+
+  .project-card,
+  .project-card-copy,
+  .project-card-media {
+    min-width: 0;
+  }
+
+  .project-link {
+    text-decoration: none;
+  }
+
+  .project-arrow-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1ch;
+    line-height: 1;
+  }
+
+  .project-arrow-icon::before {
+    content: attr(data-default);
+    display: block;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-link:hover .project-arrow-icon::before,
+  .project-link:focus-visible .project-arrow-icon::before {
+    content: attr(data-hover);
+    transform: translateX(2px);
+  }
+
+  .projects-list {
+    padding-inline: 6px;
+  }
+
+  @media (max-width: 1024px) {
+    #work {
+      padding: 96px 14px 64px !important;
+    }
+
+    .project-card {
+      grid-template-columns: 1fr !important;
+      margin-inline: 8px;
+      border-radius: 14px !important;
+    }
+
+    .project-card-copy {
+      border-right: 0 !important;
+      border-bottom: 1px solid var(--border);
+      padding: 24px 20px !important;
+      gap: 20px !important;
+    }
+
+    .project-card-media {
+      min-height: 240px !important;
+      border-top-right-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+    }
+
+    .project-card-media-inner,
+    .project-card-media img {
+      border-top-right-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+    }
+  }
 
 }
