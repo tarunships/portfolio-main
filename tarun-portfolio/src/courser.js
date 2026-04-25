@@ -46,6 +46,7 @@
       ? Math.max(0, settings.wobbleDuration)
       : 320
     var name = typeof settings.name === 'string' && settings.name.trim() ? settings.name : 'Guest'
+    var defaultName = name
 
     if (!mount || isCoarsePointer()) {
       return {
@@ -82,10 +83,20 @@
       courser.style.opacity = '0'
     }
 
+    function setTagName(nextName) {
+      var textEl = courser.querySelector('.courser-text')
+      if (!textEl) {
+        return
+      }
+
+      textEl.textContent = String(nextName || '')
+    }
+
     function clearHoverState() {
       activeTarget = null
       courser.classList.remove('is-link-hover')
       courser.classList.remove('is-wobbling')
+      setTagName(defaultName)
 
       if (wobbleTimer) {
         global.clearTimeout(wobbleTimer)
@@ -118,10 +129,12 @@
 
       if (nextTarget) {
         courser.classList.add('is-link-hover')
+        setTagName(nextTarget.getAttribute('data-courser-name') || defaultName)
         triggerWobble()
       } else {
         courser.classList.remove('is-link-hover')
         courser.classList.remove('is-wobbling')
+        setTagName(defaultName)
       }
     }
 
@@ -166,12 +179,10 @@
 
     var api = {
       setName: function (nextName) {
-        var textEl = courser.querySelector('.courser-text')
-        if (!textEl) {
-          return
+        defaultName = String(nextName || '')
+        if (!activeTarget) {
+          setTagName(defaultName)
         }
-
-        textEl.textContent = String(nextName || '')
       },
       destroy: function () {
         if (destroyed) {
