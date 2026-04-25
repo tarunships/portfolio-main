@@ -14,6 +14,9 @@
     --bg2: #141413;
     --fg: #EDEDE8;
     --muted: #93938F;
+    --scrollbar-track: color-mix(in srgb, var(--bg2) 78%, black 22%);
+    --scrollbar-thumb: color-mix(in srgb, var(--muted) 68%, var(--bg) 32%);
+    --scrollbar-thumb-hover: color-mix(in srgb, var(--fg) 42%, var(--muted) 58%);
     --nav-link: #93938F;
     --nav-link-hover: #EDEDE8;
     --nav-underline: #EDEDE8;
@@ -28,6 +31,9 @@
     --bg2: #E8E5DD;
     --fg: #0C0C0B;
     --muted: #5B5A57;
+    --scrollbar-track: color-mix(in srgb, var(--bg2) 86%, white 14%);
+    --scrollbar-thumb: color-mix(in srgb, var(--muted) 64%, var(--bg) 36%);
+    --scrollbar-thumb-hover: color-mix(in srgb, var(--fg) 44%, var(--muted) 56%);
     --nav-link: #66645F;
     --nav-link-hover: #2B2A27;
     --nav-underline: #9D9A93;
@@ -55,6 +61,27 @@
     font-family: sans-serif;
     color: #333;
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
   }
 
   body {
@@ -596,6 +623,14 @@
       align-items: baseline;
     }
 
+    .contact-section.contact-mobile-active .lets-talk-link {
+      color: var(--accent) !important;
+    }
+
+    .contact-section.contact-mobile-active .lets-talk-link::after {
+      width: 100%;
+    }
+
     .lets-talk-link > span:first-child {
       transform: none;
       padding-right: 0.1em;
@@ -621,6 +656,14 @@
 
     footer {
       padding: 24px 20px !important;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    html {
+      scrollbar-width: none;
     }
   }
 

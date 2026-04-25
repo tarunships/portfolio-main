@@ -65,4 +65,32 @@ export function initPostWorkRevealAnimation() {
 
     observer.observe(group.trigger)
   })
+
+  const contactSection = document.getElementById('contact')
+  const mobileQuery = window.matchMedia('(max-width: 768px)')
+
+  if (contactSection) {
+    const syncContactState = () => {
+      if (!mobileQuery.matches) {
+        contactSection.classList.remove('contact-mobile-active')
+      }
+    }
+
+    const contactObserver = new IntersectionObserver((entries) => {
+      const entry = entries[0]
+      if (!mobileQuery.matches) {
+        contactSection.classList.remove('contact-mobile-active')
+        return
+      }
+
+      if (entry?.isIntersecting) {
+        contactSection.classList.add('contact-mobile-active')
+      } else {
+        contactSection.classList.remove('contact-mobile-active')
+      }
+    }, { threshold: 0.35, rootMargin: '-10% 0px -35% 0px' })
+
+    contactObserver.observe(contactSection)
+    window.addEventListener('resize', syncContactState, { passive: true })
+  }
 }
