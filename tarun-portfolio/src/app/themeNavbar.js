@@ -38,8 +38,8 @@ export function initThemeAndNavbar() {
       navbar.style.padding = isMobile ? '10px 14px' : '12px 28px'
       navbar.style.borderRadius = '100px'
       navbar.style.background = isLightTheme ? 'rgba(248, 246, 240, 0.78)' : 'rgba(12, 12, 11, 0.80)'
-      navbar.style.backdropFilter = isLightTheme ? 'blur(14px) saturate(130%)' : 'blur(20px)'
-      navbar.style.webkitBackdropFilter = isLightTheme ? 'blur(14px) saturate(130%)' : 'blur(20px)'
+      navbar.style.backdropFilter = isLightTheme ? 'blur(10px) saturate(125%)' : 'blur(12px)'
+      navbar.style.webkitBackdropFilter = isLightTheme ? 'blur(10px) saturate(125%)' : 'blur(12px)'
       navbar.style.border = isMobile ? '0' : (isLightTheme ? '1px solid rgba(12, 12, 11, 0.08)' : '1px solid var(--border)')
       navbar.style.boxShadow = isMobile ? 'none' : (isLightTheme ? '0 6px 18px rgba(12, 12, 11, 0.08)' : '0 4px 24px rgba(0, 0, 0, 0.25)')
     } else {

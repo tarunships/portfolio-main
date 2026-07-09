@@ -47,7 +47,7 @@ export function initPostWorkRevealAnimation() {
   revealGroups.forEach((group) => {
     if (!group.trigger || group.targets.length === 0) return
 
-    gsap.set(group.targets, { y: group.y, opacity: 0 })
+    gsap.set(group.targets, { y: group.y, opacity: 0, force3D: true, willChange: 'transform, opacity' })
 
     const observer = new IntersectionObserver((entries) => {
       if (!entries[0]?.isIntersecting) return
@@ -57,7 +57,9 @@ export function initPostWorkRevealAnimation() {
         opacity: 1,
         duration: group.duration,
         ease: 'power2.out',
-        stagger: group.stagger
+        force3D: true,
+        stagger: group.stagger,
+        onComplete: () => gsap.set(group.targets, { clearProps: 'willChange' })
       })
 
       observer.disconnect()

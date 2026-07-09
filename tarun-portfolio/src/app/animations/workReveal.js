@@ -16,8 +16,8 @@ export function initWorkRevealAnimation() {
   const firstCard = workCards[0]
   const secondCard = workCards[1]
 
-  gsap.set(workHeader, { y: 16, opacity: 0 })
-  gsap.set(workCards, { y: 48, opacity: 0 })
+  gsap.set(workHeader, { y: 16, opacity: 0, force3D: true, willChange: 'transform, opacity' })
+  gsap.set(workCards, { y: 48, opacity: 0, force3D: true, willChange: 'transform, opacity' })
 
   let isHeaderRevealed = false
   let isFirstCardRevealed = false
@@ -32,7 +32,9 @@ export function initWorkRevealAnimation() {
       y: 0,
       opacity: 1,
       duration: 0.42,
-      ease: 'power3.out'
+      ease: 'power3.out',
+      force3D: true,
+      onComplete: () => gsap.set(workHeader, { clearProps: 'willChange' })
     })
   }
 
@@ -44,7 +46,9 @@ export function initWorkRevealAnimation() {
       y: 0,
       opacity: 1,
       duration: 0.9,
-      ease: 'power2.out'
+      ease: 'power2.out',
+      force3D: true,
+      onComplete: () => gsap.set(secondCard, { clearProps: 'willChange' })
     })
   }
 
@@ -57,7 +61,9 @@ export function initWorkRevealAnimation() {
       opacity: 1,
       duration: 0.86,
       ease: 'power2.out',
+      force3D: true,
       onComplete: () => {
+        gsap.set(firstCard, { clearProps: 'willChange' })
         if (!secondCardInView) return
         window.setTimeout(revealSecondCard, 180)
       }

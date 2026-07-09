@@ -4,11 +4,12 @@ export function runLoaderAndHeroAnimations(onReady) {
   const isSmallScreen = window.matchMedia('(max-width: 900px)').matches
   const loaderLineTargetWidth = isSmallScreen ? '140px' : '200px'
 
-  gsap.set('#heroName1 .hero-name-line', { yPercent: 100 })
-  gsap.set('#heroName2 .hero-name-line', { yPercent: 108 })
-  gsap.set('#heroRole', { y: 30, opacity: 0 })
+  gsap.set('body', { overflow: 'hidden' })
+  gsap.set('#heroName1 .hero-name-line', { yPercent: 100, force3D: true })
+  gsap.set('#heroName2 .hero-name-line', { yPercent: 108, force3D: true })
+  gsap.set('#heroRole', { y: 30, opacity: 0, force3D: true })
   gsap.set('#heroBio', { opacity: 0 })
-  gsap.set('#heroBadges > *', { x: 30, opacity: 0 })
+  gsap.set('#heroBadges > *', { x: 30, opacity: 0, force3D: true })
 
   const tl = gsap.timeline()
 
@@ -17,7 +18,8 @@ export function runLoaderAndHeroAnimations(onReady) {
       opacity: 0,
       y: 40,
       duration: 1,
-      ease: 'power3.out'
+      ease: 'power3.out',
+      force3D: true
     })
     .to('#loaderLine', {
       width: loaderLineTargetWidth,
@@ -29,7 +31,8 @@ export function runLoaderAndHeroAnimations(onReady) {
       y: -20,
       opacity: 0,
       duration: 0.6,
-      ease: 'power2.in'
+      ease: 'power2.in',
+      force3D: true
     })
     .to('#loader', {
       opacity: 0,
@@ -51,13 +54,15 @@ export function runLoaderAndHeroAnimations(onReady) {
           yPercent: 0,
           duration: 1,
           ease: 'power4.out',
+          force3D: true,
           stagger: 0.1
         })
         .to('#heroRole', {
           y: 0,
           opacity: 1,
           duration: 0.8,
-          ease: 'power3.out'
+          ease: 'power3.out',
+          force3D: true
         }, '-=0.5')
         .to('#heroBio', {
           opacity: 1,
@@ -69,6 +74,7 @@ export function runLoaderAndHeroAnimations(onReady) {
           opacity: 1,
           duration: 0.6,
           ease: 'power3.out',
+          force3D: true,
           stagger: 0.1
         }, '-=0.8')
     })
