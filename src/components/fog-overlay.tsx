@@ -124,39 +124,46 @@ export function FogOverlay() {
   const [hasInteracted, setHasInteracted] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
   const [isTouch, setIsTouch] = React.useState(false);
+  const [isMobile, setIsMobile] = React.useState(false);
 
   React.useEffect(() => {
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mqTouch = window.matchMedia("(hover: none) and (pointer: coarse)");
     const mqMobile = window.matchMedia("(max-width: 639px)");
-    setReducedMotion(mqMotion.matches);
-    setIsTouch(mqTouch.matches);
-    if (mqTouch.matches || mqMobile.matches) {
-      clearedRef.current = true;
-      setFogCleared(true);
-    }
 
-    const onMotionChange = (e: MediaQueryListEvent) =>
-      setReducedMotion(e.matches);
-    const onTouchChange = (e: MediaQueryListEvent) => setIsTouch(e.matches);
-    const onMobileChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
+    const sync = () => {
+      setReducedMotion(mqMotion.matches);
+      setIsTouch(mqTouch.matches);
+      setIsMobile(mqMobile.matches);
+      if (mqMotion.matches || mqTouch.matches || mqMobile.matches) {
         clearedRef.current = true;
         setFogCleared(true);
       }
     };
-    mqMotion.addEventListener("change", onMotionChange);
-    mqTouch.addEventListener("change", onTouchChange);
-    mqMobile.addEventListener("change", onMobileChange);
+
+    sync();
+    mqMotion.addEventListener("change", sync);
+    mqTouch.addEventListener("change", sync);
+    mqMobile.addEventListener("change", sync);
     return () => {
-      mqMotion.removeEventListener("change", onMotionChange);
-      mqTouch.removeEventListener("change", onTouchChange);
-      mqMobile.removeEventListener("change", onMobileChange);
+      mqMotion.removeEventListener("change", sync);
+      mqTouch.removeEventListener("change", sync);
+      mqMobile.removeEventListener("change", sync);
     };
   }, [setFogCleared]);
 
   React.useEffect(() => {
-    if (reducedMotion || fogCleared) return;
+    if (
+      reducedMotion ||
+      isTouch ||
+      isMobile ||
+      fogCleared ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches ||
+      window.matchMedia("(max-width: 639px)").matches
+    ) {
+      return;
+    }
 
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -339,27 +346,27 @@ export function FogOverlay() {
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [reducedMotion, fogCleared, setFogCleared]);
+  }, [reducedMotion, isTouch, isMobile, fogCleared, setFogCleared]);
 
-  if (reducedMotion) return null;
+  if (reducedMotion || isTouch || isMobile) return null;
 
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 z-[35] overflow-hidden transition-opacity duration-[750ms] ease-out ${
+      className={`pointer-events-none absolute inset-0 z-[35] hidden overflow-hidden transition-opacity duration-[750ms] ease-out sm:block [@media(hover:none)_and_(pointer:coarse)]:hidden ${
         fogCleared ? "opacity-0" : "opacity-100"
       }`}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
 
       <div
-        className={`absolute inset-x-0 bottom-10 flex justify-center transition-opacity duration-500 ease-out sm:bottom-12 ${
+        className={`absolute inset-x-0 bottom-12 flex justify-center transition-opacity duration-500 ease-out ${
           hasInteracted || fogCleared ? "opacity-0" : "opacity-100"
         }`}
       >
-        <span className="rounded-full bg-[var(--color-dock)]/72 px-4 py-1.5 text-xs font-medium tracking-[0.01em] text-[var(--color-dock-ink)] backdrop-blur-xs sm:text-sm">
-          {isTouch ? "Drag to clear the fog" : "Move cursor to clear the fog"}
+        <span className="rounded-full bg-[var(--color-dock)]/72 px-4 py-1.5 text-sm font-medium tracking-[0.01em] text-[var(--color-dock-ink)] backdrop-blur-xs">
+          Move cursor to clear the fog
         </span>
       </div>
     </div>

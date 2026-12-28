@@ -149,19 +149,22 @@ function ScrollProjectRow({
   const rowOpacity = useTransform(smoothProgress, [0, 0.85], [0.28, 1]);
 
   return (
-    <div
+    <motion.div
       ref={rowRef}
       id={project.id}
-      className="relative z-10 grid grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-12"
+      style={
+        shouldReduceMotion || !isMobile
+          ? undefined
+          : { y: mobileY, opacity: rowOpacity }
+      }
+      className="relative z-10 grid grid-cols-1 items-center gap-0 overflow-hidden rounded-[22px] border border-[var(--color-rule)] bg-white/90 shadow-[0_8px_28px_rgba(20,21,23,0.06)] backdrop-blur-xs lg:grid-cols-12 lg:gap-12 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none lg:backdrop-blur-none"
     >
       {/* Visual showcase card */}
       <motion.div
         style={
-          shouldReduceMotion
+          shouldReduceMotion || isMobile
             ? { x: 0, y: 0, opacity: 1 }
-            : isMobile
-              ? { x: 0, y: mobileY, opacity: rowOpacity }
-              : { x: cardX, opacity: rowOpacity }
+            : { x: cardX, opacity: rowOpacity }
         }
         className={cn(
           "lg:col-span-7",
@@ -171,11 +174,11 @@ function ScrollProjectRow({
         <button
           type="button"
           onClick={() => onSelect(project)}
-          className="group flex w-full min-w-0 cursor-pointer flex-col gap-4 text-left"
+          className="group flex w-full min-w-0 cursor-pointer flex-col text-left lg:gap-4"
         >
           <div
             className={cn(
-              "pressable relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[24px] transition-[transform,box-shadow] duration-200 ease-[var(--ease-out)] group-hover:-translate-y-1 group-hover:shadow-[0_22px_48px_rgba(20,21,23,0.14)]",
+              "pressable relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-[var(--color-rule)] transition-[transform,box-shadow] duration-200 ease-[var(--ease-out)] lg:rounded-[24px] lg:border-0 lg:group-hover:-translate-y-1 lg:group-hover:shadow-[0_22px_48px_rgba(20,21,23,0.14)]",
               project.imageSrc
                 ? project.id === "halo" ? "bg-[#e6e3e3]" : project.id === "flint" ? "bg-white" : "bg-[#06133a]"
                 : cn("p-7 sm:p-10", toneSurface[project.accentTone]),
@@ -238,14 +241,12 @@ function ScrollProjectRow({
       {/* Free-side Swiss editorial project dossier */}
       <motion.div
         style={
-          shouldReduceMotion
+          shouldReduceMotion || isMobile
             ? { x: 0, y: 0, opacity: 1 }
-            : isMobile
-              ? { x: 0, y: mobileY, opacity: rowOpacity }
-              : { x: copyX, opacity: rowOpacity }
+            : { x: copyX, opacity: rowOpacity }
         }
         className={cn(
-          "flex w-full flex-col items-start rounded-[20px] border border-[var(--color-rule)] bg-white/85 p-5 shadow-[0_8px_28px_rgba(20,21,23,0.05)] backdrop-blur-xs lg:col-span-4 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none",
+          "flex w-full flex-col items-start p-5 lg:col-span-4 lg:p-0",
           from === "right"
             ? "lg:order-1 lg:col-start-1"
             : "lg:order-2 lg:col-start-9",
@@ -352,7 +353,7 @@ function ScrollProjectRow({
           )}
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
 

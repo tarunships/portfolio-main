@@ -13,15 +13,25 @@ export function FogProvider({ children }: { children: React.ReactNode }) {
   const [fogCleared, setFogCleared] = React.useState(false);
 
   React.useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) {
-      setFogCleared(true);
-    }
-    const onChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setFogCleared(true);
+    const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mqMobile = window.matchMedia("(max-width: 639px)");
+    const mqTouch = window.matchMedia("(hover: none) and (pointer: coarse)");
+
+    const sync = () => {
+      if (mqMotion.matches || mqMobile.matches || mqTouch.matches) {
+        setFogCleared(true);
+      }
     };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+
+    sync();
+    mqMotion.addEventListener("change", sync);
+    mqMobile.addEventListener("change", sync);
+    mqTouch.addEventListener("change", sync);
+    return () => {
+      mqMotion.removeEventListener("change", sync);
+      mqMobile.removeEventListener("change", sync);
+      mqTouch.removeEventListener("change", sync);
+    };
   }, []);
 
   const value = React.useMemo(
