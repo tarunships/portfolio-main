@@ -411,7 +411,7 @@ export function FloatingDock() {
               onClick={() => setAiOpen(true)}
               aria-label="Ask AI"
               aria-expanded={aiOpen}
-              className="mb-10 flex size-14 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[var(--color-dock-orb)] shadow-[0_6px_24px_rgba(0,0,0,0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
+              className="mb-2 flex size-14 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[var(--color-dock-orb)] shadow-[0_6px_24px_rgba(0,0,0,0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
             >
               <video ref={mobileVideoRef} src={siteConfig.dockVideoSrc} autoPlay={!shouldReduceMotion} loop muted playsInline preload="auto" disableRemotePlayback aria-hidden="true" width={56} height={56} className="h-full w-full scale-[1.55] object-cover object-center" />
             </button>

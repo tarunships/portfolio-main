@@ -80,23 +80,23 @@ export function Hero() {
       </div>
 
       {/* Layer 2: Role cue slides in from RIGHT with subtle stagger */}
-      <div className="pointer-events-none relative z-30 mx-auto mt-8 flex w-full max-w-[1680px] items-start justify-start px-[var(--gutter)] sm:mt-0 sm:flex-none sm:absolute sm:top-[34%] sm:right-0 sm:left-0 sm:justify-end">
+      <div className="pointer-events-none relative z-30 mx-auto mt-16 flex w-full max-w-[1680px] items-start justify-center px-[var(--gutter)] sm:mt-0 sm:flex-none sm:absolute sm:top-[34%] sm:right-0 sm:left-0 sm:justify-end">
         <motion.div
           initial={shouldReduceMotion ? false : { x: isMobile ? 0 : 56, opacity: 0 }}
           animate={revealed ? { x: 0, opacity: 1 } : { x: isMobile ? 0 : 56, opacity: 0 }}
           transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 0.45, delay: 0.16, ease: EASE_OUT } : { duration: 1.95, delay: 0.85, ease: EASE_OUT }}
-          className="flex flex-col items-start gap-2 pr-0 sm:gap-5 sm:pr-[6%] md:pr-[10%] lg:gap-6 lg:pr-[12%]"
+          className="flex flex-col items-center gap-2 pr-0 text-center sm:items-start sm:gap-5 sm:pr-[6%] sm:text-left md:pr-[10%] lg:gap-6 lg:pr-[12%]"
         >
           <ArrowDownRight
             className="hidden text-[var(--color-ink)] sm:block sm:h-6 sm:w-6"
             strokeWidth={1.75}
             aria-hidden="true"
           />
-          <p className="font-display text-lg leading-[1.3] font-normal tracking-[-0.01em] text-[var(--color-ink)] sm:text-xl sm:leading-[1.35] md:text-2xl">
+          <p className="font-display text-[clamp(1.75rem,7.5vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.03em] text-[var(--color-ink)] sm:text-xl sm:leading-[1.35] sm:font-normal sm:tracking-[-0.01em] md:text-2xl">
             <span className="block">{siteConfig.roleLines[0]}</span>
             <span className="block">{siteConfig.roleLines[1]}</span>
           </p>
-          <p className="mt-2 max-w-[34ch] text-xs leading-[1.55] font-normal text-[var(--color-ink-2)] sm:hidden">{siteConfig.heroBio}</p>
+          <p className="mt-2 max-w-[34ch] text-center text-[0.8125rem] leading-[1.55] font-normal text-[var(--color-ink-2)] sm:hidden">{siteConfig.heroBio}</p>
         </motion.div>
       </div>
 
