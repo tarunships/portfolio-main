@@ -8,16 +8,16 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 export function SmoothScroll() {
   const reducedMotion = useReducedMotion();
   const pathname = usePathname();
-  React.useLayoutEffect(() => {
-    // Prevent Chrome from restoring deep scroll positions on refresh.
+
+  React.useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
+  }, []);
 
-    const shouldResetToTop =
-      pathname.startsWith("/articles/") || !window.location.hash;
-
-    if (shouldResetToTop) {
+  React.useLayoutEffect(() => {
+    // Article navigation must not inherit the homepage's deep scroll position.
+    if (pathname.startsWith("/articles/")) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
     if (reducedMotion) return;
@@ -35,7 +35,7 @@ export function SmoothScroll() {
       },
     });
 
-    if (shouldResetToTop) {
+    if (pathname.startsWith("/articles/")) {
       lenis.scrollTo(0, { immediate: true, force: true });
     }
 
