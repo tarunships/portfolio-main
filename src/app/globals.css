@@ -128,7 +128,7 @@
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -154,7 +154,7 @@ html.lenis body {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   min-height: 100dvh;
   background-color: var(--color-paper);
@@ -468,18 +468,6 @@ a {
       animation-timeline: --hero;
       animation-range: exit 0% exit 100%;
     }
-
-    #field-notes-heading,
-    #field-notes a:not(:focus-visible),
-    main > article section,
-    #contact > div:last-child:not(:focus-within) {
-      animation: section-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-
-    #field-notes a:nth-child(2) { animation-range-start: entry 8%; }
-    #field-notes a:nth-child(3) { animation-range-start: entry 14%; }
   }
 }
 

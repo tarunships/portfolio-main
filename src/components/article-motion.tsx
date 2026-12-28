@@ -78,7 +78,7 @@ export function ArticleSectionReveal({
       className={className}
       initial={reducedMotion ? { opacity: 0 } : { y: 16, opacity: 0 }}
       whileInView={reducedMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: reducedMotion ? 0.2 : 0.42, ease: EASE_OUT }}
     >
       {children}
@@ -102,7 +102,7 @@ export function FieldNoteReveal({
       className={className}
       initial={reducedMotion ? { opacity: 0 } : { y: 22, opacity: 0 }}
       whileInView={reducedMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration: reducedMotion ? 0.2 : 0.48,
         delay: reducedMotion ? 0 : index * 0.06,

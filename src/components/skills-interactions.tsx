@@ -85,15 +85,23 @@ export function SkillsGrid({ children }: { children: ReactNode }) {
     const root = grid.current;
     if (!root || !("IntersectionObserver" in window)) return;
 
+    const cards = Array.from(root.querySelectorAll("article"));
+
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight) continue;
         entry.target.setAttribute("data-revealed", "");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px -5% 0px" });
+    }, { rootMargin: "0px 0px 100px 0px" });
 
-    root.querySelectorAll("article").forEach((card) => observer.observe(card));
+    for (const card of cards) {
+      if (card.getBoundingClientRect().top < window.innerHeight + 100) {
+        card.setAttribute("data-revealed", "");
+      } else {
+        observer.observe(card);
+      }
+    }
     root.setAttribute("data-ready", "");
     return () => observer.disconnect();
   }, []);

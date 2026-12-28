@@ -62,6 +62,7 @@ export function DinoGame({ placement = "page" }: DinoGameProps) {
   const runningRef = React.useRef(false);
   const gameOverRef = React.useRef(false);
   const inViewRef = React.useRef(false);
+  const keyboardArmedRef = React.useRef(false);
   const playerYRef = React.useRef(0);
   const velocityRef = React.useRef(0);
   const obstaclesRef = React.useRef<MovingObstacle[]>([]);
@@ -348,10 +349,14 @@ export function DinoGame({ placement = "page" }: DinoGameProps) {
       }
     };
 
-    const visibility = new IntersectionObserver(([entry]) => {
-      inViewRef.current = entry.isIntersecting;
-      syncLoop();
-    });
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+        keyboardArmedRef.current = entry.intersectionRatio >= 0.6;
+        syncLoop();
+      },
+      { threshold: [0, 0.6] },
+    );
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
@@ -379,7 +384,10 @@ export function DinoGame({ placement = "page" }: DinoGameProps) {
       ) {
         return;
       }
-      if (!inViewRef.current && !runningRef.current) return;
+      // Never hijack ArrowUp when the game is not actively running so keyboard users can scroll up from the footer.
+      if (event.key === "ArrowUp" && !runningRef.current) return;
+      const canvasFocused = document.activeElement === canvasRef.current;
+      if (!runningRef.current && !canvasFocused && !keyboardArmedRef.current) return;
       event.preventDefault();
       // Held Space must not fall through to native page scrolling.
       if (event.repeat) return;
