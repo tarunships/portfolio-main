@@ -45,7 +45,7 @@ export function Hero() {
           href="#top"
           initial={shouldReduceMotion ? false : { x: isMobile ? 0 : -56, opacity: 0 }}
           animate={revealed ? { x: 0, opacity: 1 } : { x: isMobile ? 0 : -56, opacity: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 0.4, delay: 0.04, ease: EASE_OUT } : { duration: 1.8, delay: 0.45, ease: EASE_OUT }}
+          transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 0.95, delay: 0.18, ease: EASE_OUT } : { duration: 1.8, delay: 0.45, ease: EASE_OUT }}
           className="whitespace-nowrap text-sm font-medium tracking-[-0.01em] text-[var(--color-ink)] transition-opacity duration-200 hover:opacity-70 sm:text-[0.95rem]"
         >
           &copy; {siteConfig.brandLabel}
@@ -54,7 +54,7 @@ export function Hero() {
         <motion.p
           initial={shouldReduceMotion ? false : { x: isMobile ? 0 : 64, opacity: 0 }}
           animate={revealed ? { x: 0, opacity: 1 } : { x: isMobile ? 0 : 64, opacity: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 0.45, delay: 0.1, ease: EASE_OUT } : { duration: 1.9, delay: 0.65, ease: EASE_OUT }}
+          transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 1.0, delay: 0.28, ease: EASE_OUT } : { duration: 1.9, delay: 0.65, ease: EASE_OUT }}
           className="hidden max-w-[44ch] text-right text-sm leading-[1.55] font-normal text-[var(--color-ink-2)] sm:block md:text-[0.9375rem]"
         >
           {siteConfig.heroBio}
@@ -84,7 +84,7 @@ export function Hero() {
         <motion.div
           initial={shouldReduceMotion ? false : { x: isMobile ? 0 : 56, opacity: 0 }}
           animate={revealed ? { x: 0, opacity: 1 } : { x: isMobile ? 0 : 56, opacity: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 0.45, delay: 0.16, ease: EASE_OUT } : { duration: 1.95, delay: 0.85, ease: EASE_OUT }}
+          transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 1.05, delay: 0.38, ease: EASE_OUT } : { duration: 1.95, delay: 0.85, ease: EASE_OUT }}
           className="flex flex-col items-center gap-2 pr-0 text-center sm:items-start sm:gap-5 sm:pr-[6%] sm:text-left md:pr-[10%] lg:gap-6 lg:pr-[12%]"
         >
           <ArrowDownRight
@@ -102,9 +102,9 @@ export function Hero() {
 
       {/* Layer 3: Giant background marquee rises slowly BOTTOM -> UP while paused, then starts scrolling */}
       <motion.div
-        initial={shouldReduceMotion ? false : { y: isMobile ? 40 : 150, opacity: 0 }}
-        animate={revealed ? { y: 0, opacity: 1 } : { y: isMobile ? 40 : 150, opacity: 0 }}
-        transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 0.55, delay: 0.08, ease: EASE_OUT } : { duration: 2.1, delay: 0.35, ease: EASE_OUT }}
+        initial={shouldReduceMotion ? false : { y: isMobile ? 56 : 150, opacity: 0 }}
+        animate={revealed ? { y: 0, opacity: 1 } : { y: isMobile ? 56 : 150, opacity: 0 }}
+        transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 1.15, delay: 0.24, ease: EASE_OUT } : { duration: 2.1, delay: 0.35, ease: EASE_OUT }}
         onAnimationComplete={() => {
           if (revealed && !shouldReduceMotion) {
             setMarqueeRunning(true);
