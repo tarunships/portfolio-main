@@ -327,7 +327,7 @@ export function FloatingDock() {
       };
 
   return (
-    <div className="surface-dark fixed inset-x-0 bottom-[max(0.875rem,env(safe-area-inset-bottom))] z-[var(--z-dock)] flex flex-col items-center pointer-events-none px-3 sm:bottom-[14px]">
+    <div className="surface-dark fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[var(--z-dock)] flex flex-col items-center pointer-events-none px-3 sm:bottom-[14px]">
       <AnimatePresence mode="wait">
         {!fogCleared || articleSectionVisible || footerVisible || activeId === "contact" ? null : !aiOpen ? (
           <motion.nav

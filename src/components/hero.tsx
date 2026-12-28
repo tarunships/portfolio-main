@@ -37,7 +37,7 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden bg-[#fbf9fb] text-[var(--color-ink)] sm:h-[100dvh] sm:min-h-[640px] sm:max-h-[1080px]"
+      className="relative flex h-[100svh] min-h-[660px] max-h-[900px] w-full flex-col justify-start overflow-hidden bg-[#fbf9fb] text-[var(--color-ink)] sm:h-[100dvh] sm:min-h-[640px] sm:max-h-[1080px] sm:justify-between"
     >
       {/* Top edge bar: brand slides in from LEFT, bio slides in from RIGHT once fog clears */}
       <header className="relative z-30 mx-auto flex w-full max-w-[1680px] flex-col gap-3 px-[var(--gutter)] pt-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:pt-8">
@@ -55,7 +55,7 @@ export function Hero() {
           initial={shouldReduceMotion ? false : { x: isMobile ? 0 : 64, opacity: 0 }}
           animate={revealed ? { x: 0, opacity: 1 } : { x: isMobile ? 0 : 64, opacity: 0 }}
           transition={shouldReduceMotion ? { duration: 0 } : isMobile ? { duration: 0.45, delay: 0.1, ease: EASE_OUT } : { duration: 1.9, delay: 0.65, ease: EASE_OUT }}
-          className="mt-20 max-w-[34ch] self-center text-center text-xs leading-[1.55] font-normal text-[var(--color-ink-2)] sm:mt-0 sm:max-w-[44ch] sm:self-auto sm:text-right sm:text-sm md:text-[0.9375rem]"
+          className="hidden max-w-[44ch] text-right text-sm leading-[1.55] font-normal text-[var(--color-ink-2)] sm:block md:text-[0.9375rem]"
         >
           {siteConfig.heroBio}
         </motion.p>
@@ -80,7 +80,7 @@ export function Hero() {
       </div>
 
       {/* Layer 2: Role cue slides in from RIGHT with subtle stagger */}
-      <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-[1680px] items-start justify-start px-[var(--gutter)] pt-2 pb-0 sm:flex-none sm:pt-0 sm:pb-0 sm:absolute sm:top-[34%] sm:right-0 sm:left-0 sm:justify-end">
+      <div className="pointer-events-none relative z-30 mx-auto mt-8 flex w-full max-w-[1680px] items-start justify-start px-[var(--gutter)] sm:mt-0 sm:flex-none sm:absolute sm:top-[34%] sm:right-0 sm:left-0 sm:justify-end">
         <motion.div
           initial={shouldReduceMotion ? false : { x: isMobile ? 0 : 56, opacity: 0 }}
           animate={revealed ? { x: 0, opacity: 1 } : { x: isMobile ? 0 : 56, opacity: 0 }}
@@ -88,14 +88,15 @@ export function Hero() {
           className="flex flex-col items-start gap-2 pr-0 sm:gap-5 sm:pr-[6%] md:pr-[10%] lg:gap-6 lg:pr-[12%]"
         >
           <ArrowDownRight
-            className="h-5 w-5 text-[var(--color-ink)] sm:h-6 sm:w-6"
+            className="hidden text-[var(--color-ink)] sm:block sm:h-6 sm:w-6"
             strokeWidth={1.75}
             aria-hidden="true"
           />
-          <p className="font-display text-lg leading-[1.3] font-normal tracking-[-0.01em] text-[var(--color-ink)] sm:text-xl sm:leading-[1.35] md:text-2xl">
+          <p className="font-display text-[clamp(1.75rem,7.5vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.03em] text-[var(--color-ink)] sm:text-xl sm:leading-[1.35] sm:font-normal sm:tracking-[-0.01em] md:text-2xl">
             <span className="block">{siteConfig.roleLines[0]}</span>
             <span className="block">{siteConfig.roleLines[1]}</span>
           </p>
+          <p className="mt-2 max-w-[35ch] text-[0.8125rem] leading-[1.55] text-[var(--color-ink-2)] sm:hidden">{siteConfig.heroBio}</p>
         </motion.div>
       </div>
 
@@ -132,7 +133,7 @@ export function Hero() {
 
       {/* Layer 4: Transparent color portrait cutout layered in FRONT of the marquee */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[72%] items-end justify-center sm:inset-0 sm:h-full"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[62%] items-end justify-center sm:inset-0 sm:h-full"
         aria-hidden="false"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
