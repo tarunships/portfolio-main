@@ -337,7 +337,7 @@ export function FloatingDock() {
           <motion.nav
             key="dock-nav"
             aria-label="Primary navigation"
-            className={cn("pointer-events-auto flex w-full justify-end sm:block sm:w-auto", (articleSectionVisible || footerVisible || activeId === "contact") && "sm:hidden")}
+            className={cn("pointer-events-auto flex w-full justify-end sm:block sm:w-auto", (articleSectionVisible || footerVisible || activeId === "contact") && "hidden sm:hidden")}
             {...motionProps}
           >
             <ul className="hidden items-center gap-0.5 rounded-[var(--radius-dock)] border border-[var(--color-dock-glass-border)] bg-[var(--color-dock-glass)] px-1.5 py-1.5 shadow-[0_14px_38px_rgba(20,21,23,0.34)] backdrop-blur-xl backdrop-saturate-150 sm:flex sm:gap-1 sm:px-2.5">
@@ -421,7 +421,7 @@ export function FloatingDock() {
             key="ai-prompt-bar"
             role="region"
             aria-label="Ask AI about Tarun Khadiya"
-            className={cn("pointer-events-auto flex w-full max-w-[580px] flex-col items-stretch gap-2.5", (articleSectionVisible || footerVisible || activeId === "contact") && "sm:hidden")}
+            className={cn("pointer-events-auto flex w-full max-w-[580px] flex-col items-stretch gap-2.5", (articleSectionVisible || footerVisible || activeId === "contact") && "hidden")}
             {...motionProps}
           >
             {/* Floating answer panel above prompt pill once a question is asked */}
