@@ -165,6 +165,7 @@ body {
   -ms-overflow-style: none;
 }
 
+html:has(.ticket-spike-footer),
 body:has(.ticket-spike-footer) {
   background-color: #000;
 }

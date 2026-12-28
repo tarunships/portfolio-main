@@ -19,8 +19,8 @@ export default function HomePage() {
         <SkillsSection />
         <FieldNotes />
       </main>
-      <footer id="site-footer" aria-label="Site footer" className="ticket-spike-footer min-h-[26rem] bg-black text-white sm:min-h-0 sm:h-[36rem]">
-          <div id="contact" tabIndex={-1} className="relative z-10 mx-auto flex h-full max-w-[100rem] flex-col overflow-clip px-[var(--gutter)] pt-10 pb-3 sm:pt-20 sm:pb-0">
+      <footer id="site-footer" aria-label="Site footer" className="ticket-spike-footer -mb-px min-h-[26rem] bg-black text-white sm:min-h-0 sm:h-[36rem]">
+          <div id="contact" tabIndex={-1} className="relative z-10 mx-auto flex h-full max-w-[100rem] flex-col overflow-clip px-[var(--gutter)] pt-10 pb-0 sm:pt-20 sm:pb-0">
           <DinoGame placement="footer" />
           <div className="mt-auto pt-4 sm:pt-8">
             <div className="mb-1.5 flex items-center justify-between gap-3 sm:mb-3 sm:gap-4">
