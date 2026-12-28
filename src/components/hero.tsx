@@ -92,11 +92,11 @@ export function Hero() {
             strokeWidth={1.75}
             aria-hidden="true"
           />
-          <p className="font-display text-[clamp(1.75rem,7.5vw,2.25rem)] leading-[1.15] font-medium tracking-[-0.03em] text-[var(--color-ink)] sm:text-xl sm:leading-[1.35] sm:font-normal sm:tracking-[-0.01em] md:text-2xl">
+          <p className="font-display text-lg leading-[1.3] font-normal tracking-[-0.01em] text-[var(--color-ink)] sm:text-xl sm:leading-[1.35] md:text-2xl">
             <span className="block">{siteConfig.roleLines[0]}</span>
             <span className="block">{siteConfig.roleLines[1]}</span>
           </p>
-          <p className="mt-2 max-w-[35ch] text-[0.8125rem] leading-[1.55] text-[var(--color-ink-2)] sm:hidden">{siteConfig.heroBio}</p>
+          <p className="mt-2 max-w-[34ch] text-xs leading-[1.55] font-normal text-[var(--color-ink-2)] sm:hidden">{siteConfig.heroBio}</p>
         </motion.div>
       </div>
 
