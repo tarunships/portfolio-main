@@ -87,24 +87,28 @@ export function FloatingDock() {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const logEndRef = React.useRef<HTMLDivElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const mobileVideoRef = React.useRef<HTMLVideoElement>(null);
   const sendMetalRef = React.useRef<HTMLDivElement>(null);
   const requestInFlightRef = React.useRef(false);
   const messageSequenceRef = React.useRef(0);
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileMq = window.matchMedia("(max-width: 639px)");
     const syncVideo = () => {
-      const video = videoRef.current;
-      if (!video) return;
-      if (mq.matches) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
+      for (const video of [videoRef.current, mobileVideoRef.current]) {
+        if (!video) continue;
+        if (mq.matches || video.offsetParent === null) video.pause();
+        else video.play().catch(() => {});
       }
     };
     syncVideo();
     mq.addEventListener("change", syncVideo);
-    return () => mq.removeEventListener("change", syncVideo);
+    mobileMq.addEventListener("change", syncVideo);
+    return () => {
+      mq.removeEventListener("change", syncVideo);
+      mobileMq.removeEventListener("change", syncVideo);
+    };
   }, [aiOpen, fogCleared]);
 
   React.useEffect(() => {
@@ -329,14 +333,14 @@ export function FloatingDock() {
   return (
     <div className="surface-dark fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[var(--z-dock)] flex flex-col items-center pointer-events-none px-3 sm:bottom-[14px]">
       <AnimatePresence mode="wait">
-        {!fogCleared || articleSectionVisible || footerVisible || activeId === "contact" ? null : !aiOpen ? (
+        {!fogCleared ? null : !aiOpen ? (
           <motion.nav
             key="dock-nav"
             aria-label="Primary navigation"
-            className="pointer-events-auto"
+            className={cn("pointer-events-auto flex w-full justify-end sm:block sm:w-auto", (articleSectionVisible || footerVisible || activeId === "contact") && "sm:hidden")}
             {...motionProps}
           >
-            <ul className="flex items-center gap-0.5 rounded-[var(--radius-dock)] border border-[var(--color-dock-glass-border)] bg-[var(--color-dock-glass)] px-1.5 py-1.5 shadow-[0_14px_38px_rgba(20,21,23,0.34)] backdrop-blur-xl backdrop-saturate-150 sm:gap-1 sm:px-2.5">
+            <ul className="hidden items-center gap-0.5 rounded-[var(--radius-dock)] border border-[var(--color-dock-glass-border)] bg-[var(--color-dock-glass)] px-1.5 py-1.5 shadow-[0_14px_38px_rgba(20,21,23,0.34)] backdrop-blur-xl backdrop-saturate-150 sm:flex sm:gap-1 sm:px-2.5">
               {dockItems.map((item) => {
                 const isActive = activeId === item.id;
                 const Icon = item.icon;
@@ -402,13 +406,22 @@ export function FloatingDock() {
                 );
               })}
             </ul>
+            <button
+              type="button"
+              onClick={() => setAiOpen(true)}
+              aria-label="Ask AI"
+              aria-expanded={aiOpen}
+              className="mb-10 flex size-14 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[var(--color-dock-orb)] shadow-[0_6px_24px_rgba(0,0,0,0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
+            >
+              <video ref={mobileVideoRef} src={siteConfig.dockVideoSrc} autoPlay={!shouldReduceMotion} loop muted playsInline preload="auto" disableRemotePlayback aria-hidden="true" width={56} height={56} className="h-full w-full scale-[1.55] object-cover object-center" />
+            </button>
           </motion.nav>
         ) : (
           <motion.div
             key="ai-prompt-bar"
             role="region"
             aria-label="Ask AI about Tarun Khadiya"
-            className="pointer-events-auto flex w-full max-w-[580px] flex-col items-stretch gap-2.5"
+            className={cn("pointer-events-auto flex w-full max-w-[580px] flex-col items-stretch gap-2.5", (articleSectionVisible || footerVisible || activeId === "contact") && "sm:hidden")}
             {...motionProps}
           >
             {/* Floating answer panel above prompt pill once a question is asked */}
