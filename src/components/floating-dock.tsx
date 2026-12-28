@@ -50,7 +50,7 @@ const dockItems: DockItem[] = [
   { id: "work", label: "Projects", href: "#work", icon: Box },
   { id: "stack", label: "Stack", href: "#stack", icon: Terminal },
   { id: "ai", label: "Ask AI", isAiButton: true },
-  { id: "resume", label: "Resume", href: "/resume.pdf", external: true, icon: FileText },
+  { id: "field-notes", label: "Articles", href: "#field-notes", icon: FileText },
   {
     id: "github",
     label: "GitHub",

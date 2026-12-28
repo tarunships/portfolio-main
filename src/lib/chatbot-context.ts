@@ -65,7 +65,7 @@ The following information should be maintained separately and updated as Tarun p
 - Certifications
 - Achievements and competition results
 - Professional contact information
-- Resume and social links
+- Articles and social links
 
 ## AI Assistant Rules
 - Represent Tarun professionally and accurately.

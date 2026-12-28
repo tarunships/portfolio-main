@@ -48,7 +48,7 @@ export function ChatCards({ question, answer }: { question: string; answer: stri
           <p className="mt-4 max-w-[27ch] text-sm leading-5 font-medium">{siteConfig.availability}.</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <a href="https://wa.me/917852826001" target="_blank" rel="noopener noreferrer" aria-label="Let’s talk on WhatsApp" className="inline-flex min-h-11 items-center gap-3 rounded-xl border-2 border-black bg-black px-4 text-sm font-bold text-[#e4dbff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black motion-safe:transition-transform motion-safe:hover:-translate-y-0.5">Let’s talk<ArrowUpRight className="size-4" aria-hidden="true" /></a>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 border-b-2 border-black px-1 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black">View résumé<ArrowUpRight className="size-4" aria-hidden="true" /></a>
+            <a href="#field-notes" className="inline-flex min-h-11 items-center gap-2 border-b-2 border-black px-1 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black">Read articles<ArrowUpRight className="size-4" aria-hidden="true" /></a>
           </div>
         </section>
       ) : null}
