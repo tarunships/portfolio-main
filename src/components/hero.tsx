@@ -132,8 +132,29 @@ export function Hero() {
       </motion.div>
 
       {/* Layer 4: Transparent color portrait cutout layered in FRONT of the marquee */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[62%] items-end justify-center sm:inset-0 sm:h-full"
+      <motion.div
+        initial={
+          shouldReduceMotion
+            ? false
+            : isMobile
+              ? { y: 32, scale: 1.04, opacity: 0 }
+              : { scale: 1.03, opacity: 1 }
+        }
+        animate={
+          revealed
+            ? { y: 0, scale: 1, opacity: 1 }
+            : isMobile
+              ? { y: 32, scale: 1.04, opacity: 0 }
+              : { scale: 1.03, opacity: 1 }
+        }
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : isMobile
+              ? { duration: 1.2, delay: 0.12, ease: EASE_OUT }
+              : { duration: 1.6, delay: 0.1, ease: EASE_OUT }
+        }
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-[62%] origin-bottom items-end justify-center sm:inset-0 sm:h-full"
         aria-hidden="false"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -147,7 +168,7 @@ export function Hero() {
           decoding="async"
           className="h-full w-full transform-gpu object-cover object-[50%_18%] select-none"
         />
-      </div>
+      </motion.div>
 
       {/* Layer 5: Interactive frosted fog wiped away on mouse hover / touch drag */}
       <FogOverlay />
