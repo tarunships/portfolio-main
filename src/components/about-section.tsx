@@ -130,8 +130,8 @@ export function AboutSection() {
             }
             className="max-w-[33ch] text-[0.8125rem] leading-[1.42] font-normal text-[var(--color-muted)]"
           >
-            Combining software engineering, LLM systems, and agentic workflows
-            to build reliable, maintainable, and genuinely useful products.
+            I’m {siteConfig.fullName}, an AI Solutions Engineer based in {siteConfig.location}.
+            I build full-stack apps, backend APIs and AI tools.
           </motion.p>
 
           <motion.a

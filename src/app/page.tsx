@@ -8,10 +8,35 @@ import { SkillsSection } from "@/components/skills-section";
 import { WorkSection } from "@/components/work-section";
 import { FieldNotes } from "@/components/field-notes";
 import { FooterWordmark } from "@/components/footer-wordmark";
+import { featuredProjects, siteConfig } from "@/data/portfolio";
+import { jsonLd, origin, pageMetadata, person } from "@/lib/seo";
+
+const description = `${person.name} is an AI Solutions Engineer in ${siteConfig.location}. Explore Flint, Clause and HALO, plus articles on AI and software development.`;
+export const metadata = pageMetadata(
+  `${person.name} - ${person.jobTitle} & Software Engineer`,
+  description, "/", "/images/portrait.jpg",
+);
+
+const profile = {
+  "@type": "ProfilePage",
+  url: person.url,
+  description,
+  mainEntity: person,
+  hasPart: featuredProjects.map(project => ({
+    "@type": "SoftwareSourceCode",
+    name: project.title,
+    description: project.summary,
+    url: origin + "/#" + project.id,
+    author: { "@id": person["@id"] },
+    codeRepository: project.sourceUrl || undefined,
+    image: project.imageSrc && origin + project.imageSrc,
+  })),
+};
 
 export default function HomePage() {
   return (
     <FogProvider>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profile)} />
       <main id="main">
         <Hero />
         <AboutSection />

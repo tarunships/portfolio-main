@@ -2,6 +2,7 @@ export const articles = [
   {
     slug: "working-alongside-ai",
     title: "Working Alongside AI",
+    description: "How I use AI to compare approaches, check assumptions and review work while keeping the final decisions in my hands.",
     topic: "AI and collaboration",
     image: "/images/article-reversible-releases.png",
     intro: "I used to think the best way to work with AI was to ask a clever question and wait for a clever answer. The more I built with it, the more I saw a better pattern: bring a clear goal, invite useful help, and stay responsible for every decision that follows.",
@@ -17,6 +18,7 @@ export const articles = [
   {
     slug: "making-sense-of-information-with-ai",
     title: "Mapping Information With AI",
+    description: "How I use AI to connect ideas across documents, trace claims back to their sources and check the evidence.",
     topic: "AI and knowledge",
     image: "/images/article-ai-mapping.jpg",
     intro: "When I work with a large set of documents, the hard part is rarely finding words. It is finding the relationship between them. AI can help me trace those connections, but I want every route through the information to lead back to something I can inspect.",
@@ -32,6 +34,7 @@ export const articles = [
   {
     slug: "building-and-growing-alone",
     title: "Building and Growing Alone",
+    description: "How I choose what to build, get useful feedback from users and decide when to ship a product as a solo developer.",
     topic: "Building products",
     image: "/images/article-feature.jpeg",
     intro: "Working alone gives me the freedom to take an idea from a blank page to a working product. It also means I have to find my own feedback, choose what deserves attention, and decide when to stop polishing in private and let other people in.",

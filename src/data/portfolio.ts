@@ -135,6 +135,8 @@ export const projects: ProjectItem[] = [
   },
 ];
 
+export const featuredProjects = projects.slice(0, 3);
+
 export const capabilities: CapabilityGroup[] = [
   {
     title: "Backend",

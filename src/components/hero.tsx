@@ -39,6 +39,7 @@ export function Hero() {
       aria-label="Introduction"
       className="relative flex h-[100svh] min-h-[660px] max-h-[900px] w-full flex-col justify-start overflow-hidden bg-[#fbf9fb] text-[var(--color-ink)] sm:h-[100dvh] sm:min-h-[640px] sm:max-h-[1080px] sm:justify-between"
     >
+      <h1 className="sr-only">{siteConfig.fullName} - {siteConfig.primaryTitle}</h1>
       {/* Top edge bar: brand slides in from LEFT, bio slides in from RIGHT once fog clears */}
       <header className="relative z-30 mx-auto flex w-full max-w-[1680px] flex-col gap-3 px-[var(--gutter)] pt-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:pt-8">
         <motion.a
@@ -113,10 +114,6 @@ export function Hero() {
         data-running={marqueeRunning ? "true" : "false"}
         className="marquee-region pointer-events-none absolute inset-x-0 top-[67%] z-[15] w-full sm:relative sm:top-auto sm:mt-auto sm:pb-32 md:pb-[130px] lg:pb-[160px]"
       >
-        <h1 className="sr-only">
-          {siteConfig.fullName} - {siteConfig.marqueeText}
-        </h1>
-
         <div className="overflow-hidden" aria-hidden="true">
           <div className="marquee-track">
             {marqueeItems.map((item, idx) => (

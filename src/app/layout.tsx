@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Agentation } from "agentation";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { siteConfig } from "@/data/portfolio";
+import { origin } from "@/lib/seo";
 import "./globals.css";
 
 const instrumentSans = localFont({
@@ -14,8 +14,8 @@ const instrumentSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.fullName} - ${siteConfig.primaryTitle} | ${siteConfig.secondaryTitle}`,
-  description: siteConfig.heroBio,
+  metadataBase: new URL(origin),
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
 };
 
 export default function RootLayout({

@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ScrollLoopRibbon } from "@/components/scroll-loop-ribbon";
-import { projects, type ProjectItem } from "@/data/portfolio";
+import { featuredProjects, type ProjectItem } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 function BuildingStatus() {
@@ -390,7 +390,6 @@ export function WorkSection() {
   const introY = useTransform(smoothHeader, [0, 1], [24, 0]);
   const introOpacity = useTransform(smoothHeader, [0.1, 0.95], [0.15, 1]);
 
-  const featuredProjects = projects.slice(0, 3);
 
   return (
     <section
